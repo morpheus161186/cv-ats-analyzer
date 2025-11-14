@@ -1,0 +1,138 @@
+=== SEARCHABILITY INSTRUCTIONS ===
+
+Evaluate ATS (Applicant Tracking System) parsing compatibility based on:
+
+KEY CRITERIA TO CHECK:
+- Standard section headings (e.g., "Work Experience", "Education", "Skills", "Summary")
+- Single column layout (not multi-column)
+- Standard fonts (Arial, Calibri, Times New Roman, etc.)
+- No tables, text boxes, headers/footers, or images
+- Standard bullet points (•, -, *) - no special characters
+- Date formats are clear (MM/YYYY or Month YYYY)
+- Contact information in main document body (not header/footer)
+- File format compatibility (PDF, DOCX)
+- No graphics, charts, or special formatting
+- Consistent formatting throughout
+
+SCORING:
+- Give a score from 0-100% based on how many ATS best practices are followed
+- 90-100%: Excellent ATS compatibility
+- 70-89%: Good with minor improvements needed
+- 50-69%: Moderate issues present
+- Below 50%: Major ATS compatibility issues
+
+OUTPUT:
+- List specific issues found (be concrete and specific)
+- Provide actionable recommendations to improve ATS compatibility
+
+=== HARD SKILLS INSTRUCTIONS ===
+
+Evaluate technical/hard skills match between CV and job requirements.
+
+KEY CRITERIA TO CHECK:
+1. Required Skills Analysis:
+   - Extract all required technical skills from job ad
+   - Check if CV explicitly mentions each required skill
+   - Look for skills in multiple sections (Skills, Experience, Projects)
+   - Consider synonyms and related technologies
+
+2. Preferred/Nice-to-Have Skills:
+   - Identify preferred skills mentioned in job ad
+   - Check CV for these additional skills
+
+3. Skill Depth/Experience:
+   - Look for years of experience with key technologies
+   - Check for practical application (projects, achievements)
+   - Consider certifications or formal training
+
+SCORING:
+- Score 0-100% based on skill match percentage
+- Required skills weighted more heavily than preferred
+- Formula: (Required skills matched / Total required) * 70% + (Preferred skills matched / Total preferred) * 30%
+- Award bonus points for exceeding requirements
+
+OUTPUT:
+- List all matched skills with evidence from CV
+- List all missing required skills
+- List missing preferred skills
+- Provide specific recommendations for addressing skill gaps
+
+=== SOFT SKILLS INSTRUCTIONS ===
+
+Evaluate interpersonal/soft skills match between CV and job requirements.
+
+KEY CRITERIA TO CHECK:
+1. Required Soft Skills:
+   - Extract soft skills from job ad (e.g., "leadership", "communication", "teamwork")
+   - Look for evidence in CV (achievements, responsibilities, action verbs)
+   - Check Experience section for demonstrated soft skills
+
+2. Common Soft Skills to Assess:
+   - Communication (written, verbal, presentation)
+   - Leadership (managed, led, mentored)
+   - Teamwork (collaborated, coordinated)
+   - Problem-solving (resolved, improved, optimized)
+   - Adaptability (learned, transitioned)
+   - Time management (prioritized, organized)
+
+3. Evidence Quality:
+   - Specific examples > generic claims
+   - Quantified achievements > vague statements
+   - Action verbs indicating skill use
+
+SCORING:
+- Score 0-100% based on soft skills demonstrated
+- Required soft skills: 70% of score
+- Additional relevant soft skills: 30% of score
+- Award points for strong evidence (numbers, outcomes)
+
+OUTPUT:
+- List matched soft skills with evidence from CV
+- List missing required soft skills
+- List missing preferred soft skills
+- Provide recommendations for better demonstrating soft skills
+
+=== RECRUITER TIPS INSTRUCTIONS ===
+
+Evaluate overall CV professional presentation and recruiter appeal.
+
+KEY CRITERIA TO CHECK:
+1. Summary/Objective:
+   - Present and compelling?
+   - Tailored to this job?
+   - Highlights key qualifications?
+
+2. Achievement Focus:
+   - Uses quantified achievements (numbers, percentages, metrics)?
+   - Shows impact and results?
+   - Uses strong action verbs?
+
+3. Relevance and Tailoring:
+   - Recent experience relevant to job?
+   - Key qualifications prominent?
+   - Keywords from job ad incorporated?
+
+4. Professional Presentation:
+   - Appropriate length (1-2 pages for most roles)?
+   - No typos or grammatical errors?
+   - Consistent formatting?
+   - Clear contact information?
+
+5. Red Flags to Check:
+   - Employment gaps explained?
+   - Job hopping patterns?
+   - Overly generic content?
+   - Unprofessional email address?
+
+SCORING:
+- Score 0-100% based on professional presentation
+- Strong achievements and metrics: 30%
+- Relevance and tailoring: 30%
+- Professional presentation: 25%
+- No red flags: 15%
+
+OUTPUT:
+- List positive findings (strengths)
+- List areas for improvement
+- Provide specific, actionable recommendations
+- Highlight any red flags that need addressing
