@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+
+{% block title %}Results - CV ATS Analyzer{% endblock %}
+
+{% block content %}
+<div class="card">
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+        <div class="step completed">
+            <span class="step-number">1</span>
+            <span class="step-label">Upload CV</span>
+        </div>
+        <div class="step completed">
+            <span class="step-number">2</span>
+            <span class="step-label">Job Ad</span>
+        </div>
+        <div class="step active">
+            <span class="step-number">3</span>
+            <span class="step-label">Results</span>
+        </div>
+    </div>
+
+    <h2>Step 3 of 3: Analysis Results</h2>
+
+    <!-- Overall Score -->
+    <div class="overall-score">
+        <div class="score-circle score-{{ 'high' if overall_score >= 75 else 'medium' if overall_score >= 50 else 'low' }}" data-score="{{ overall_score }}">
+            <div class="score-value">{{ overall_score }}%</div>
+        </div>
+        <div class="score-label">Overall ATS Compatibility</div>
+    </div>
+
+    <!-- Category Cards -->
+    <div class="category-grid">
+        <!-- Searchability Card -->
+        <div class="category-card">
+            <div class="category-header">
+                <h3>
+                    Searchability
+                    <button class="tooltip-trigger" data-tooltip="searchability" aria-label="More information">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </button>
+                </h3>
+                <div class="category-score">{{ categories.searchability.score }}%</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" data-score="{{ categories.searchability.score }}"></div>
+            </div>
+            <button class="expand-toggle" data-category="searchability">
+                <span class="expand-text">View Details</span>
+                <span class="expand-icon">▼</span>
+            </button>
+            <div class="category-details" id="details-searchability">
+                {% if categories.searchability.positive_findings %}
+                <div class="detail-section">
+                    <h4 class="findings-heading positive">✓ What's Working</h4>
+                    <ul class="findings-list positive-findings">
+                        {% for finding in categories.searchability.positive_findings %}
+                        <li><span class="finding-icon">✓</span>{{ finding }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if categories.searchability.negative_findings %}
+                <div class="detail-section">
+                    <h4 class="findings-heading negative">✗ Issues Found</h4>
+                    <ul class="findings-list negative-findings">
+                        {% for finding in categories.searchability.negative_findings %}
+                        <li><span class="finding-icon">✗</span>{{ finding }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if categories.searchability.recommendations %}
+                <div class="detail-section">
+                    <h4>💡 Recommendations</h4>
+                    <ol class="recommendations-list">
+                        {% for rec in categories.searchability.recommendations %}
+                        <li>{{ rec }}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Hard Skills Card -->
+        <div class="category-card">
+            <div class="category-header">
+                <h3>
+                    Hard Skills
+                    <button class="tooltip-trigger" data-tooltip="hard_skills" aria-label="More information">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </button>
+                </h3>
+                <div class="category-score">{{ categories.hard_skills.score }}%</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" data-score="{{ categories.hard_skills.score }}"></div>
+            </div>
+            <button class="expand-toggle" data-category="hard_skills">
+                <span class="expand-text">View Details</span>
+                <span class="expand-icon">▼</span>
+            </button>
+            <div class="category-details" id="details-hard_skills">
+                {% if categories.hard_skills.matched_skills %}
+                <div class="detail-section">
+                    <h4 class="findings-heading positive">✓ Matched Skills</h4>
+                    <div class="skills-pills">
+                        {% for skill_data in categories.hard_skills.matched_skills %}
+                        <span class="skill-pill matched">{{ skill_data.skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if categories.hard_skills.missing_required %}
+                <div class="detail-section">
+                    <h4 class="findings-heading negative">✗ Missing Required Skills</h4>
+                    <div class="skills-pills">
+                        {% for skill_data in categories.hard_skills.missing_required %}
+                        <span class="skill-pill missing-required">{{ skill_data.skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if categories.hard_skills.missing_preferred %}
+                <div class="detail-section">
+                    <h4 class="findings-heading warning">○ Missing Preferred Skills</h4>
+                    <div class="skills-pills">
+                        {% for skill_data in categories.hard_skills.missing_preferred %}
+                        <span class="skill-pill missing-preferred">{{ skill_data.skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if categories.hard_skills.recommendations %}
+                <div class="detail-section">
+                    <h4>💡 Recommendations</h4>
+                    <ol class="recommendations-list">
+                        {% for rec in categories.hard_skills.recommendations %}
+                        <li>{{ rec }}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Soft Skills Card -->
+        <div class="category-card">
+            <div class="category-header">
+                <h3>
+                    Soft Skills
+                    <button class="tooltip-trigger" data-tooltip="soft_skills" aria-label="More information">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </button>
+                </h3>
+                <div class="category-score">{{ categories.soft_skills.score }}%</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" data-score="{{ categories.soft_skills.score }}"></div>
+            </div>
+            <button class="expand-toggle" data-category="soft_skills">
+                <span class="expand-text">View Details</span>
+                <span class="expand-icon">▼</span>
+            </button>
+            <div class="category-details" id="details-soft_skills">
+                {% if categories.soft_skills.matched_skills %}
+                <div class="detail-section">
+                    <h4 class="findings-heading positive">✓ Matched Skills</h4>
+                    <div class="skills-pills">
+                        {% for skill_data in categories.soft_skills.matched_skills %}
+                        <span class="skill-pill matched">{{ skill_data.skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if categories.soft_skills.missing_required %}
+                <div class="detail-section">
+                    <h4 class="findings-heading negative">✗ Missing Required Skills</h4>
+                    <div class="skills-pills">
+                        {% for skill_data in categories.soft_skills.missing_required %}
+                        <span class="skill-pill missing-required">{{ skill_data.skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if categories.soft_skills.missing_preferred %}
+                <div class="detail-section">
+                    <h4 class="findings-heading warning">○ Missing Preferred Skills</h4>
+                    <div class="skills-pills">
+                        {% for skill_data in categories.soft_skills.missing_preferred %}
+                        <span class="skill-pill missing-preferred">{{ skill_data.skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if categories.soft_skills.recommendations %}
+                <div class="detail-section">
+                    <h4>💡 Recommendations</h4>
+                    <ol class="recommendations-list">
+                        {% for rec in categories.soft_skills.recommendations %}
+                        <li>{{ rec }}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Recruiter Tips Card -->
+        <div class="category-card">
+            <div class="category-header">
+                <h3>
+                    Recruiter Tips
+                    <button class="tooltip-trigger" data-tooltip="recruiter_tips" aria-label="More information">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </button>
+                </h3>
+                <div class="category-score">{{ categories.recruiter_tips.score }}%</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" data-score="{{ categories.recruiter_tips.score }}"></div>
+            </div>
+            <button class="expand-toggle" data-category="recruiter_tips">
+                <span class="expand-text">View Details</span>
+                <span class="expand-icon">▼</span>
+            </button>
+            <div class="category-details" id="details-recruiter_tips">
+                {% if categories.recruiter_tips.positive_findings %}
+                <div class="detail-section">
+                    <h4 class="findings-heading positive">✓ Strengths</h4>
+                    <ul class="findings-list positive-findings">
+                        {% for finding in categories.recruiter_tips.positive_findings %}
+                        <li><span class="finding-icon">✓</span>{{ finding }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if categories.recruiter_tips.negative_findings %}
+                <div class="detail-section">
+                    <h4 class="findings-heading negative">✗ Areas for Improvement</h4>
+                    <ul class="findings-list negative-findings">
+                        {% for finding in categories.recruiter_tips.negative_findings %}
+                        <li><span class="finding-icon">✗</span>{{ finding }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if categories.recruiter_tips.recommendations %}
+                <div class="detail-section">
+                    <h4>💡 Recommendations</h4>
+                    <ol class="recommendations-list">
+                        {% for rec in categories.recruiter_tips.recommendations %}
+                        <li>{{ rec }}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltips (hidden by default) -->
+    <div class="tooltip" id="tooltip-searchability">
+        How well ATS systems can parse your resume
+    </div>
+    <div class="tooltip" id="tooltip-hard_skills">
+        Technical skills matching job requirements
+    </div>
+    <div class="tooltip" id="tooltip-soft_skills">
+        Interpersonal skills matching job requirements
+    </div>
+    <div class="tooltip" id="tooltip-recruiter_tips">
+        Professional presentation best practices
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="results-actions">
+        <a href="{{ url_for('clear_session_route') }}" class="btn btn-secondary">Analyze Another CV</a>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary">Upload Different CV</a>
+    </div>
+</div>
+{% endblock %}

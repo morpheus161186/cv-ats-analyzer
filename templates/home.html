@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Home - CV ATS Analyzer{% endblock %}
+
+{% block content %}
+<div class="welcome-section">
+    <div class="card">
+        <h2>Welcome to CV ATS Analyzer</h2>
+        <p>
+            Analyze your CV against job advertisements and get ATS compatibility scores.
+            Get actionable recommendations to improve your resume's chances of passing
+            Applicant Tracking Systems and catching recruiters' attention.
+        </p>
+        <p>
+            Our AI-powered tool evaluates your CV across four key categories:
+            <strong>Searchability</strong>, <strong>Hard Skills</strong>,
+            <strong>Soft Skills</strong>, and <strong>Recruiter Tips</strong>.
+        </p>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary">Get Started</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Upload CV - CV ATS Analyzer{% endblock %}
+
+{% block content %}
+<div class="card">
+    <!-- Step Indicator -->
+    <nav aria-label="Progress" class="step-indicator" role="navigation">
+        <div class="step active" aria-current="step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <span class="step-label">Upload CV</span>
+        </div>
+        <div class="step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <span class="step-label">Job Ad</span>
+        </div>
+        <div class="step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <span class="step-label">Results</span>
+        </div>
+    </nav>
+
+    <h2>Step 1 of 3: Upload Your CV</h2>
+
+    <form id="uploadForm" method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data" aria-label="Upload CV form">
+        <div class="form-group">
+            <label for="cv_file">Select your CV file</label>
+            <input type="file"
+                   id="cv_file"
+                   name="cv_file"
+                   accept=".pdf,.doc,.docx"
+                   aria-describedby="file-help"
+                   aria-required="true"
+                   required>
+
+            <!-- Selected filename display (hidden initially) -->
+            <div id="filename-display" class="filename-display" style="display: none;" role="status" aria-live="polite">
+                <span id="filename-text"></span>
+            </div>
+
+            <!-- Error message display -->
+            <div id="error-message" class="error-message" style="display: none;" role="alert" aria-live="assertive"></div>
+
+            <!-- Help text -->
+            <p id="file-help" class="help-text">
+                Accepted formats: PDF, DOC, DOCX. Maximum size: 15MB. Press Ctrl+Enter to submit.
+            </p>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to Home</a>
+            <button type="submit" id="submitBtn" class="btn btn-primary" disabled aria-disabled="true">Next Step</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

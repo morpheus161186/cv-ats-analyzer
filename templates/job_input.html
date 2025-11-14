@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Job Advertisement - CV ATS Analyzer{% endblock %}
+
+{% block content %}
+<div class="card">
+    <!-- Step Indicator -->
+    <nav aria-label="Progress" class="step-indicator" role="navigation">
+        <div class="step completed">
+            <span class="step-number" aria-hidden="true">1</span>
+            <span class="step-label">Upload CV</span>
+        </div>
+        <div class="step active" aria-current="step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <span class="step-label">Job Ad</span>
+        </div>
+        <div class="step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <span class="step-label">Results</span>
+        </div>
+    </nav>
+
+    <h2>Step 2 of 3: Paste Job Advertisement</h2>
+
+    <!-- Show uploaded CV filename -->
+    {% if cv_filename %}
+    <div class="file-badge" role="status" aria-label="Currently loaded CV file">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        Analyzing: <strong>{{ cv_filename }}</strong>
+    </div>
+    {% endif %}
+
+    <form id="jobAdForm" method="POST" action="{{ url_for('analyze') }}" aria-label="Job advertisement input form">
+        <div class="form-group">
+            <label for="job_ad">Job Advertisement</label>
+            <textarea id="job_ad"
+                      name="job_ad"
+                      rows="20"
+                      placeholder="Paste the complete job advertisement here..."
+                      aria-describedby="job-help char-counter"
+                      aria-required="true"
+                      required></textarea>
+
+            <!-- Character counter -->
+            <div class="char-counter" id="char-counter" role="status" aria-live="polite">
+                <span id="charCount">0 characters</span>
+            </div>
+
+            <!-- Help text -->
+            <p id="job-help" class="help-text">
+                Paste the full job description including requirements and qualifications. Press Ctrl+Enter to submit.
+            </p>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('upload') }}" class="btn btn-secondary" id="uploadDifferentBtn">Upload Different CV</a>
+            <button type="submit" id="analyzeBtn" class="btn btn-primary" disabled aria-disabled="true">Analyze CV</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
