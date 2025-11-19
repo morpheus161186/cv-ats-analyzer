@@ -149,10 +149,11 @@ class TestBuildJsonSchema:
         schema = build_json_schema()
         parsed = json.loads(schema)
 
-        # Check searchability structure
+        # Check searchability structure (new schema with strengths/issues)
         searchability = parsed["categories"]["searchability"]
         assert "score" in searchability
-        assert "findings" in searchability
+        assert "strengths" in searchability
+        assert "issues" in searchability
         assert "recommendations" in searchability
 
         # Check hard_skills structure
@@ -162,6 +163,13 @@ class TestBuildJsonSchema:
         assert "missing_required" in hard_skills
         assert "missing_preferred" in hard_skills
         assert "recommendations" in hard_skills
+
+        # Check recruiter_tips structure (new schema with strengths/areas_for_improvement)
+        recruiter_tips = parsed["categories"]["recruiter_tips"]
+        assert "score" in recruiter_tips
+        assert "strengths" in recruiter_tips
+        assert "areas_for_improvement" in recruiter_tips
+        assert "recommendations" in recruiter_tips
 
 
 class TestBuildAnalysisPrompt:

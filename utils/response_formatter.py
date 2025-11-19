@@ -139,14 +139,15 @@ def prepare_results_for_template(analysis_dict):
         }
 
         # Format based on category type
-        if category_name in ['searchability', 'recruiter_tips']:
-            # These have findings that should be separated
-            findings = category_data.get('findings', [])
-            formatted_findings = format_findings_for_display(findings)
+        if category_name == 'searchability':
+            # New schema: explicit strengths and issues separation
+            formatted_category['strengths'] = category_data.get('strengths', [])
+            formatted_category['issues'] = category_data.get('issues', [])
 
-            formatted_category['findings'] = findings  # Keep original for compatibility
-            formatted_category['positive_findings'] = formatted_findings['positive']
-            formatted_category['negative_findings'] = formatted_findings['negative']
+        elif category_name == 'recruiter_tips':
+            # New schema: explicit strengths and areas_for_improvement separation
+            formatted_category['strengths'] = category_data.get('strengths', [])
+            formatted_category['areas_for_improvement'] = category_data.get('areas_for_improvement', [])
 
         elif category_name in ['hard_skills', 'soft_skills']:
             # These have skill lists

@@ -18,12 +18,13 @@ SCORING:
 - Give a score from 0-100% based on how many ATS best practices are followed
 - 90-100%: Excellent ATS compatibility
 - 70-89%: Good with minor improvements needed
-- 40-69%: Moderate issues present
-- Below 40%: Major ATS compatibility issues
+- 50-69%: Moderate issues present
+- Below 50%: Major ATS compatibility issues
 
 OUTPUT:
-- List specific issues found (be thorough, concrete and specific)
-- Provide actionable recommendations to improve ATS compatibility
+- **strengths**: List positive ATS-friendly elements (e.g., "Uses standard section headings", "Single-column layout", "PDF format")
+- **issues**: List specific ATS compatibility problems found (be thorough, concrete and specific)
+- **recommendations**: Provide actionable recommendations to improve ATS compatibility
 
 === HARD SKILLS INSTRUCTIONS ===
 
@@ -82,8 +83,7 @@ KEY CRITERIA TO CHECK:
 
 SCORING:
 - Score 0-100% based on soft skills demonstrated
-- Required soft skills: 70% of score
-- Additional relevant soft skills: 30% of score
+- Formula: (Required skills matched / Total required) * 70% + (Additional relevant skills matched / Total preferred) * 30%
 - Award points for strong evidence (numbers, outcomes)
 
 OUTPUT:
@@ -127,12 +127,11 @@ KEY CRITERIA TO CHECK:
 SCORING:
 - Score 0-100% based on professional presentation
 - Strong achievements and metrics: 30%
-- Relevance and tailoring: 30%
-- Professional presentation: 25%
+- Relevance and tailoring: 40%
+- Professional presentation: 15%
 - No red flags: 15%
 
 OUTPUT:
-- List positive findings (strengths)
-- List areas for improvement
-- Provide specific, actionable recommendations
-- Highlight any red flags that need addressing
+- **strengths**: List positive aspects of CV presentation (e.g., "Quantified achievements", "Strong action verbs", "Relevant experience highlighted")
+- **areas_for_improvement**: List areas needing improvement (including any red flags like employment gaps or generic content)
+- **recommendations**: Provide specific, actionable recommendations

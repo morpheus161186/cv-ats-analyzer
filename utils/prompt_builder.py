@@ -79,7 +79,8 @@ def build_json_schema():
         "categories": {
             "searchability": {
                 "score": 0,
-                "findings": ["List specific issues found"],
+                "strengths": ["List positive formatting/structure elements"],
+                "issues": ["List specific ATS compatibility issues found"],
                 "recommendations": ["List actionable recommendations"]
             },
             "hard_skills": {
@@ -98,7 +99,8 @@ def build_json_schema():
             },
             "recruiter_tips": {
                 "score": 0,
-                "findings": ["List positive findings and areas for improvement"],
+                "strengths": ["List positive aspects of CV presentation"],
+                "areas_for_improvement": ["List areas needing improvement"],
                 "recommendations": ["List specific actionable recommendations"]
             }
         }

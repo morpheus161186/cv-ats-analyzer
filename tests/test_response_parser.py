@@ -368,9 +368,12 @@ class TestParseAnalysisResponse:
         success, result = parse_analysis_response(json_str)
 
         assert success is True
-        # Should have filled in missing fields
-        assert "findings" in result["categories"]["searchability"]
+        # Should have filled in missing fields with new schema
+        assert "strengths" in result["categories"]["searchability"]
+        assert "issues" in result["categories"]["searchability"]
         assert "matched_skills" in result["categories"]["hard_skills"]
+        assert "strengths" in result["categories"]["recruiter_tips"]
+        assert "areas_for_improvement" in result["categories"]["recruiter_tips"]
 
 
 class TestGetCategorySummary:

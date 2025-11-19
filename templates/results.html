@@ -55,23 +55,23 @@
                 <span class="expand-icon">▼</span>
             </button>
             <div class="category-details" id="details-searchability">
-                {% if categories.searchability.positive_findings %}
+                {% if categories.searchability.strengths %}
                 <div class="detail-section">
                     <h4 class="findings-heading positive">✓ What's Working</h4>
                     <ul class="findings-list positive-findings">
-                        {% for finding in categories.searchability.positive_findings %}
-                        <li><span class="finding-icon">✓</span>{{ finding }}</li>
+                        {% for strength in categories.searchability.strengths %}
+                        <li><span class="finding-icon">✓</span>{{ strength }}</li>
                         {% endfor %}
                     </ul>
                 </div>
                 {% endif %}
 
-                {% if categories.searchability.negative_findings %}
+                {% if categories.searchability.issues %}
                 <div class="detail-section">
                     <h4 class="findings-heading negative">✗ Issues Found</h4>
                     <ul class="findings-list negative-findings">
-                        {% for finding in categories.searchability.negative_findings %}
-                        <li><span class="finding-icon">✗</span>{{ finding }}</li>
+                        {% for issue in categories.searchability.issues %}
+                        <li><span class="finding-icon">✗</span>{{ issue }}</li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -251,23 +251,23 @@
                 <span class="expand-icon">▼</span>
             </button>
             <div class="category-details" id="details-recruiter_tips">
-                {% if categories.recruiter_tips.positive_findings %}
+                {% if categories.recruiter_tips.strengths %}
                 <div class="detail-section">
                     <h4 class="findings-heading positive">✓ Strengths</h4>
                     <ul class="findings-list positive-findings">
-                        {% for finding in categories.recruiter_tips.positive_findings %}
-                        <li><span class="finding-icon">✓</span>{{ finding }}</li>
+                        {% for strength in categories.recruiter_tips.strengths %}
+                        <li><span class="finding-icon">✓</span>{{ strength }}</li>
                         {% endfor %}
                     </ul>
                 </div>
                 {% endif %}
 
-                {% if categories.recruiter_tips.negative_findings %}
+                {% if categories.recruiter_tips.areas_for_improvement %}
                 <div class="detail-section">
                     <h4 class="findings-heading negative">✗ Areas for Improvement</h4>
                     <ul class="findings-list negative-findings">
-                        {% for finding in categories.recruiter_tips.negative_findings %}
-                        <li><span class="finding-icon">✗</span>{{ finding }}</li>
+                        {% for area in categories.recruiter_tips.areas_for_improvement %}
+                        <li><span class="finding-icon">✗</span>{{ area }}</li>
                         {% endfor %}
                     </ul>
                 </div>

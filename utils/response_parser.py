@@ -119,11 +119,29 @@ def validate_analysis_response(response_dict):
     for category in required_categories:
         if category not in response_dict['categories']:
             logger.warning(f"Missing category: {category}, adding default")
-            response_dict['categories'][category] = {
-                'score': 0,
-                'findings': [],
-                'recommendations': []
-            }
+            # Create default structure based on category type
+            if category == 'searchability':
+                response_dict['categories'][category] = {
+                    'score': 0,
+                    'strengths': [],
+                    'issues': [],
+                    'recommendations': []
+                }
+            elif category in ['hard_skills', 'soft_skills']:
+                response_dict['categories'][category] = {
+                    'score': 0,
+                    'matched_skills': [],
+                    'missing_required': [],
+                    'missing_preferred': [],
+                    'recommendations': []
+                }
+            elif category == 'recruiter_tips':
+                response_dict['categories'][category] = {
+                    'score': 0,
+                    'strengths': [],
+                    'areas_for_improvement': [],
+                    'recommendations': []
+                }
 
         cat_data = response_dict['categories'][category]
 
@@ -154,10 +172,22 @@ def validate_analysis_response(response_dict):
 
         # Category-specific validation
         if category == 'searchability':
-            if 'findings' not in cat_data:
-                cat_data['findings'] = []
-            if isinstance(cat_data.get('findings'), str):
-                cat_data['findings'] = [cat_data['findings']]
+            # New schema: strengths + issues (migrating from old 'findings')
+            if 'strengths' not in cat_data:
+                cat_data['strengths'] = []
+            if 'issues' not in cat_data:
+                # Backward compatibility: check for old 'findings' field
+                if 'findings' in cat_data:
+                    cat_data['issues'] = cat_data['findings']
+                    del cat_data['findings']
+                else:
+                    cat_data['issues'] = []
+
+            # Convert strings to lists if needed
+            if isinstance(cat_data.get('strengths'), str):
+                cat_data['strengths'] = [cat_data['strengths']]
+            if isinstance(cat_data.get('issues'), str):
+                cat_data['issues'] = [cat_data['issues']]
 
         elif category in ['hard_skills', 'soft_skills']:
             if 'matched_skills' not in cat_data:
@@ -173,10 +203,22 @@ def validate_analysis_response(response_dict):
                     cat_data[field] = [cat_data[field]]
 
         elif category == 'recruiter_tips':
-            if 'findings' not in cat_data:
-                cat_data['findings'] = []
-            if isinstance(cat_data.get('findings'), str):
-                cat_data['findings'] = [cat_data['findings']]
+            # New schema: strengths + areas_for_improvement (migrating from old 'findings')
+            if 'strengths' not in cat_data:
+                cat_data['strengths'] = []
+            if 'areas_for_improvement' not in cat_data:
+                # Backward compatibility: check for old 'findings' field
+                if 'findings' in cat_data:
+                    cat_data['areas_for_improvement'] = cat_data['findings']
+                    del cat_data['findings']
+                else:
+                    cat_data['areas_for_improvement'] = []
+
+            # Convert strings to lists if needed
+            if isinstance(cat_data.get('strengths'), str):
+                cat_data['strengths'] = [cat_data['strengths']]
+            if isinstance(cat_data.get('areas_for_improvement'), str):
+                cat_data['areas_for_improvement'] = [cat_data['areas_for_improvement']]
 
     # Recalculate overall_score if it's 0 or suspicious
     category_scores = [
