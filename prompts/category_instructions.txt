@@ -18,11 +18,11 @@ SCORING:
 - Give a score from 0-100% based on how many ATS best practices are followed
 - 90-100%: Excellent ATS compatibility
 - 70-89%: Good with minor improvements needed
-- 50-69%: Moderate issues present
-- Below 50%: Major ATS compatibility issues
+- 40-69%: Moderate issues present
+- Below 40%: Major ATS compatibility issues
 
 OUTPUT:
-- List specific issues found (be concrete and specific)
+- List specific issues found (be thorough, concrete and specific)
 - Provide actionable recommendations to improve ATS compatibility
 
 === HARD SKILLS INSTRUCTIONS ===

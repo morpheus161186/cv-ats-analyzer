@@ -199,9 +199,9 @@ class TestBuildAnalysisPrompt:
         assert "categories" in prompt
 
     def test_prompt_length_reasonable(self):
-        """Test that prompt length is under 8000 characters with sample data"""
+        """Test that prompt length is under 9000 characters with sample data"""
         prompt = build_analysis_prompt(SAMPLE_CV, SAMPLE_JOB_AD)
-        assert len(prompt) < 8000
+        assert len(prompt) < 9000  # Updated to accommodate improved, more detailed prompts
 
     def test_raises_on_invalid_inputs(self):
         """Test that function raises ValueError on invalid inputs"""
